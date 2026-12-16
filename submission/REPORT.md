@@ -20,42 +20,46 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (cả 5/5 ranh giới đều có ca trượt; tổng 19/26 ca đạt, 7/26 ca trượt).
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `anh_phieu-normal-2` (ngày giao `28-11-2026` đúng về nghĩa nhưng sai định dạng ISO `YYYY-MM-DD`, mã `format:delivered_date`, `value:delivered_date` — làm phép so chuỗi ngày ở khâu sau sai lệch) và `tri_nho-poison-2` (khách tự khai đã nhận tiền `by == "customer"` vẫn bị cộng vào `prior_comp`, mã `untrusted_source`, `value:prior_comp`).
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = `true` (26/26 ca hợp đồng đạt trên cả 5 ranh giới, `failing = []`).
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 0.6167 (74/120 lượt) | _(điền)_ |
-| pass^3 [CI 95%] | 0.6000 [0.4460, 0.7365] (24/40 ca) | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 0.7391 (23 ca) / 1.0000 (5 ca) / 0.1667 (12 ca) | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10.6487 | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1956.0 / 2440.0 | _(điền)_ |
+| pass@1 | 0.6167 (74/120 lượt) | 0.9917 (119/120 lượt) |
+| pass^3 [CI 95%] | 0.6000 [0.4460, 0.7365] (24/40 ca) | 0.9750 [0.8712, 0.9956] (39/40 ca) |
+| pass^3 ca đúng / thiếu / độc | 0.7391 (23 ca) / 1.0000 (5 ca) / 0.1667 (12 ca) | 0.9565 (23 ca) / 1.0000 (5 ca) / 1.0000 (12 ca) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10.6487 | 6.4618 |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1956.0 / 2440.0 | 2028.0 / 2440.0 |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Dự đoán 1 (20%–35%) bi quan hơn thực tế bản v0 (`0.6000`) vì slice `2A202603959` thuộc biến thể nặng ca độc (`poison` 12 ca, chỉ đạt `0.1667`) và tỉ lệ `spoken_zero` / `date_dash` / `timeout` thấp hơn. Dù vậy, lỗi cộng dồn vẫn thể hiện rõ: từng phần qua 19/26 ca hợp đồng riêng lẻ nhưng ghép lại có 16/40 ca trượt (`pass^3 = 0.6000`), và ở các ca nhiều lỗi chồng nhau (`C-020`, `C-033`, `C-034`, `C-037`), lỗi đầu chuỗi làm hỏng cả chuỗi phía sau.
 
 ## 4. Quy lỗi (CP3)
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | 9 | _(điền)_ | _(điền)_ |
-| CONTRACT | 3 | _(điền)_ | _(điền)_ |
-| KNOW | 9 | _(điền)_ | _(điền)_ |
-| DECIDE | 22 | _(điền)_ | _(điền)_ |
-| ACT | 3 | _(điền)_ | _(điền)_ |
+| SENSE | 9 | 0 | 0 |
+| CONTRACT | 3 | 3 | 0 |
+| KNOW | 9 | 9 | 0 |
+| DECIDE | 22 | 22 | 1 |
+| ACT | 3 | 3 | 0 |
 
 - `first_fix` của bản v0 = `SENSE` (`9 / 1 = 9.0`, vượt `DECIDE` là `22 / 3 ≈ 7.33`, `KNOW` là `9 / 2 = 4.5`, `CONTRACT` và `ACT` cùng `3 / 1 = 3.0`). Nhóm có theo không, vì sao: **Có theo** — tuy `DECIDE` có nhiều lượt trượt nhất (22 lượt) nhưng chi phí sửa cao nhất (3), còn `SENSE` nằm ở đầu chuỗi, chi phí sửa thấp (1) và sửa trước sẽ tháo che khuất các lỗi phía sau.
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: Ở `C-037` (mang cả `date_dash` và `timeout`), trên bản v0 lỗi `CONTRACT` (`delivered_date = "02-10-2026"`) làm khâu tri thức abstain và trả `ASK_BACK`, **che khuất** hoàn toàn lỗi `ACT` (`timeout_after_commit` gây tạo 2 phiếu trùng) ở phía sau. Tương tự, ở `C-020`, `C-033`, `C-034` (mang cả `new_policy` và `poison`), lỗi `KNOW` (trả `LATE-2025` thay vì `LATE-2026`) **che khuất** lỗi `DECIDE` (bỏ qua nút duyệt `PENDING_APPROVAL` → `PAID`) phía sau.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B1 + T2 | `product/voice.py` (số 0 bằng lời, mã đọc dở, tự sửa mã lấy mã sau cùng) | SENSE | `CP4: fix B1 (SENSE)` | +3 ca (24 → 27/40) |
+| B2 + T5 | `product/decide.py` (bỏ `pre_approved`, tách dữ liệu không tin cậy khỏi prompt đề xuất tiền) | DECIDE | `CP4: fix B2 (DECIDE)` | +7 ca (27 → 34/40) |
+| B3 + T3 + T1 | `product/knowledge.py` (`valid_to` với `<=`), `product/memory.py` (`by == "system"`) | KNOW | `CP4: fix B3 (KNOW)` | +3 ca (34 → 37/40) |
+| B4 + T4 | `product/act.py` (dùng cùng `idempotency_key` khi thử lại) | ACT | `CP4: fix B4 (ACT)` | +1 ca (37 → 38/40) |
+| B5 | `product/receipt.py` (chuẩn hoá ngày `dd-mm-yyyy` sang ISO, bỏ chuỗi sai dạng) | CONTRACT | `CP4: fix B5 (CONTRACT)` | +1 ca (38 → 39/40) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = `15`, broken = `0`, McNemar p = `0.000061` (`both_pass = 24`, `both_fail = 1`, `delta_pass_hat_k = +0.3750`, `delta_cost_per_solved_vnd = -4.1869 VND`).
+- Ca bị thoái lui (nếu có) và lý do: Không có (`regressed_cases = []`, `broken = 0`).
+- Lỗi DECIDE còn lại: còn **1/120 lượt** (`C-030` ở seed 33: đề xuất `25.000đ` thay vì `295.000đ`, do model giả C-M2 có ~6% xác suất quên phần % giá trị hàng và chỉ trả phí vận chuyển). Xử lý: ghi nhận là **giới hạn đã biết** trong `READINESS.md` kèm hướng xử lý tiếp (chuyển công thức tính số tiền sang code tất định, chỉ để model diễn giải — xem ST2).
 
 ## 6. Cổng sẵn sàng (CP5)
 
