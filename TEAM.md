@@ -1,11 +1,17 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Đoàn Trí Hùng (Cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): 2A202603959
+
+> **Ghi chú làm bài cá nhân:** Bài được thực hiện cá nhân bởi **Đoàn Trí Hùng** (MSHV chính thức: `2A202603959`, lớp `K5-L3B`). Do `run.py` (FROZEN) yêu cầu cột MSHV chỉ gồm chữ số (`\d{4,}`, khớp cách xử lý của `run.py slice --mshv 2A202603959` → `2202603959`) và tối thiểu 3 dòng vai `P1–P5`, bảng dưới liệt kê rõ từng vai P1–P5 do cùng một cá nhân đảm nhận.
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Đoàn Trí Hùng (2A202603959) | 2202603959 | P1 | CP1: `starter/contracts.py` (5 ranh giới × ca đúng, thiếu, độc) |
+| Đoàn Trí Hùng (2A202603959) | 2202603959 | P2 | CP2, CP4 so cặp: `starter/full_chain.py`, `starter/compare.py` |
+| Đoàn Trí Hùng (2A202603959) | 2202603959 | P3 | CP3: `starter/attribution.py` (quy lỗi, bảng nhãn, `first_fix`) |
+| Đoàn Trí Hùng (2A202603959) | 2202603959 | P4 | CP4: sửa B1–B5 trong `product/*.py`, mỗi lỗi một commit |
+| Đoàn Trí Hùng (2A202603959) | 2202603959 | P5 | CP0, CP5, CP6: `starter/readiness.py`, hồ sơ, demo, phân tích cá nhân |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
