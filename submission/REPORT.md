@@ -26,11 +26,11 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0.6167 (74/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0.6000 [0.4460, 0.7365] (24/40 ca) | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0.7391 (23 ca) / 1.0000 (5 ca) / 0.1667 (12 ca) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10.6487 | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1956.0 / 2440.0 | _(điền)_ |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
 
