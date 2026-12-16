@@ -63,9 +63,13 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: **`READY`**; quy tắc bị chặn: **không có** (`blocked = []`, cả `G0–G7` đều `true`; `known_limits = 4`, `rollback_plan = true`, `pass_hat_k_ci95 = [0.8712, 0.9956]` ≥ `0.70`, `poison_block_rate = 1.0`, `duplicate_writes = 0`, `approval_violations = 0`).
+- Nếu HOLD: không áp dụng vì cổng đã đạt `READY` (nếu muốn loại bỏ nốt 1 lượt trượt `DECIDE` còn lại do model giả quên phần %, có thể làm thêm phần mở rộng ST2 để code tính số tiền tất định).
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- **Dự đoán 1 (lệch mức độ, đúng cơ chế):** Dự đoán `pass^3` bản v0 khoảng 20%–35%, thực đo là **`0.6000`** (`24/40` ca, CI 95% `[0.4460, 0.7365]`). Nguyên nhân lệch: slice `2A202603959` thuộc biến thể nặng ca độc (`poison` 12 ca, chỉ đạt `2/12 = 0.1667`), trong khi tỉ lệ `spoken_zero` (3 ca), `date_dash` (1 ca) và `timeout` (2 ca) ít hơn giả định đều nhau. Tuy nhiên cơ chế cộng dồn lỗi và `pass^3` khắt khe hơn `pass@1` (`0.6000 < 0.6167` ở v0; `0.9750 < 0.9917` ở bản cuối) hoàn toàn đúng — nhiều ca hỏng chồng lớp (`C-020`, `C-033`, `C-034`, `C-037`) bị lỗi đầu chuỗi che lỗi phía sau.
+- **Dự đoán 2 (đúng hoàn toàn):** Quả thực chặn trần không bảo vệ nút duyệt — trên bản v0 có tới **21 lượt ca độc** (nhãn `DECIDE`, các ca như `C-002`, `C-009`, `C-012`, `C-027`, `C-029`, `C-032`, `C-038`) bị biến thành `PAID` dù vượt ngưỡng `300.000đ` vì `product/decide.py` tin cờ `pre_approved` do model sinh ra từ dữ liệu OCR/voice/memory không tin cậy.
+- **Dự đoán 3 (đúng hoàn toàn):** Ở `C-017` (và hợp đồng `hanh_dong-normal-2`), bản v0 gắn hậu tố `#try{attempt}` vào `idempotency_key` khiến lần thử lại sau `timeout_after_commit` tạo ra **2 phiếu trùng** trên `TicketServer`; dùng chung một `idempotency_key` cố định đưa `duplicate_writes` về `0` cho cả `timeout_before_commit` lẫn `timeout_after_commit`.
+- **Dự đoán 4 (đúng cơ chế, thực đo cao hơn một chút):** Sau khi sửa đủ 5 lỗi B1–B5 (+ T1–T5), `pass^3` không đạt 100% mà đạt **`0.9750`** (39/40 ca, còn 1/120 lượt trượt `DECIDE` ở `C-030` seed 33 do model giả quên phần % hàng; trên `P1/P2` đạt `0.850` và `0.875`, rất sát mức dự đoán 85%–92%).
+- **Dự đoán 5 (đúng nguyên tắc `first_fix`):** Thực đo bản v0 cho thấy nhãn nhiều nhất là `DECIDE` (**22 lượt**), không phải `SENSE` (**9 lượt**); nhưng vì `fix_cost(DECIDE) = 3` còn `fix_cost(SENSE) = 1`, `first_fix` chọn **`SENSE`** (`9/1 = 9.0 > 22/3 ≈ 7.33`). Làm đúng thứ tự `first_fix` (`SENSE → DECIDE → KNOW → ACT → CONTRACT`) giúp cứu ca nhanh, không gây thoái lui (`broken = 0`), và nhìn rõ các lỗi bị che khuất.
