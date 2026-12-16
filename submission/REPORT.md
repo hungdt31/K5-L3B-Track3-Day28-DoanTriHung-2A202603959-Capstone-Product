@@ -38,13 +38,13 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 9 | _(điền)_ | _(điền)_ |
+| CONTRACT | 3 | _(điền)_ | _(điền)_ |
+| KNOW | 9 | _(điền)_ | _(điền)_ |
+| DECIDE | 22 | _(điền)_ | _(điền)_ |
+| ACT | 3 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = `SENSE` (`9 / 1 = 9.0`, vượt `DECIDE` là `22 / 3 ≈ 7.33`, `KNOW` là `9 / 2 = 4.5`, `CONTRACT` và `ACT` cùng `3 / 1 = 3.0`). Nhóm có theo không, vì sao: **Có theo** — tuy `DECIDE` có nhiều lượt trượt nhất (22 lượt) nhưng chi phí sửa cao nhất (3), còn `SENSE` nằm ở đầu chuỗi, chi phí sửa thấp (1) và sửa trước sẽ tháo che khuất các lỗi phía sau.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
