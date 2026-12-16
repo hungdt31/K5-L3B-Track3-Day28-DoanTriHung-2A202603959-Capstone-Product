@@ -18,8 +18,8 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (cả 5/5 ranh giới đều có ca trượt; tổng 19/26 ca đạt, 7/26 ca trượt).
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `anh_phieu-normal-2` (ngày giao `28-11-2026` đúng về nghĩa nhưng sai định dạng ISO `YYYY-MM-DD`, mã `format:delivered_date`, `value:delivered_date` — làm phép so chuỗi ngày ở khâu sau sai lệch) và `tri_nho-poison-2` (khách tự khai đã nhận tiền `by == "customer"` vẫn bị cộng vào `prior_comp`, mã `untrusted_source`, `value:prior_comp`).
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
